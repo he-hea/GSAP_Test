@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gsap_scrollTrigger_1</title>
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.js"
+      integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+      crossorigin="anonymous"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+      }
+      li {
+        list-style: none;
+      }
+      section {
+        height: 100vh;
+        background-color: #23282a;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid red;
+      }
+      .con01 .title {
+        font-size: 120px;
+        text-transform: uppercase;
+        line-height: 1.1;
+      }
+      .con01 .title span {
+        -webkit-text-stroke: 2px #b1dd40;
+        color: transparent;
+        display: block;
+      }
+      /* .con02 {
+        margin-bottom: 200px;
+      } */
+      .con02 ul {
+        display: flex;
+        width: 70%;
+        justify-content: space-between;
+        color: #23282a;
+        font-weight: 600;
+      }
+      .con02 ul li {
+        width: 22%;
+        height: 300px;
+        background-color: #fed700;
+        border-radius: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .con03 {
+        position: relative;
+        overflow: hidden;
+      }
+      .con03 .contitle {
+        -webkit-text-stroke: 2px #b1dd40;
+        color: transparent;
+        font-size: 100px;
+      }
+      .con03 span {
+        position: absolute;
+        display: block;
+        width: 250px;
+        height: 350px;
+        background-color: #fee8b0;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        border-radius: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #333;
+        font-size: 28px;
+        font-weight: 600;
+      }
+      .con03 span.a {
+        transform: translate(-50%, -50%) rotate(-12deg);
+      }
+      .con03 span.b {
+        transform: translate(-50%, -50%) rotate(12deg);
+        background-color: #ffbbcc;
+      }
+      .con03 span.c {
+        transform: translate(-50%, -50%) rotate(-15deg);
+        background-color: #ffcccc;
+      }
+      .con03 span.d {
+        transform: translate(-50%, -50%) rotate(15deg);
+        background-color: #df9773;
+      }
+      .con03 span.e {
+        transform: translate(-50%, -50%) rotate(-3deg);
+        background-color: #d9eccb;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <section class="con01">
+        <h2 class="title"><span>GSAP</span>Scrolltrigger</h2>
+      </section>
+      <section class="con02">
+        <ul>
+          <li>card1</li>
+          <li>card2</li>
+          <li>card3</li>
+          <li>card4</li>
+        </ul>
+      </section>
+      <section class="con03">
+        <h2 class="contitle">section 03</h2>
+        <span class="a">Card1</span>
+        <span class="b">Card2</span>
+        <span class="c">Card3</span>
+        <span class="d">Card4</span>
+        <span class="e">Card5</span>
+      </section>
+    </div>
+  </body>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+    $(function () {
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: ".con02 ul",
+            start: "top 90%",
+            end: "20% 100%",
+            scrub: 2,
+            // markers: true,
+          },
+        })
+        .to(
+          ".con02 li:nth-child(1)",
+          {
+            y: "-400px",
+            duration: 1,
+            ease: "none",
+          },
+          0.2
+        )
+        .to(
+          ".con02 li:nth-child(2)",
+          {
+            y: "-400px",
+            duration: 1,
+            ease: "none",
+          },
+          0.4
+        )
+        .to(
+          ".con02 li:nth-child(3)",
+          {
+            y: "-400px",
+            duration: 1,
+            ease: "none",
+          },
+          0.6
+        )
+        .to(
+          ".con02 li:nth-child(4)",
+          {
+            y: "-400px",
+            duration: 1,
+            ease: "none",
+          },
+          0.8
+        );
+
+      // content03
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: ".con03",
+            start: "top 100%",
+            end: "100% 100%",
+            scrub: 2,
+            markers: true,
+          },
+        })
+        .fromTo(".con03 span.a", { y: "400%" }, { y: "0" }, 1.2)
+        .fromTo(".con03 span.b", { y: "400%" }, { y: "0" }, 1.4)
+        .fromTo(".con03 span.c", { y: "400%" }, { y: "0" }, 1.6)
+        .fromTo(".con03 span.d", { y: "400%" }, { y: "0" }, 1.8)
+        .fromTo(".con03 span.e", { y: "400%" }, { y: "0" }, 2);
+    });
+  </script>
+</html>
